@@ -1,12 +1,19 @@
 {
-  "name": "my-project",
+  "name": "sorteador-sinsaude",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "deploy": "bash scripts/deploy.sh",
+    "pm2:start": "mkdir -p logs && pm2 start ecosystem.config.cjs",
+    "pm2:reload": "pnpm build && pm2 reload ecosystem.config.cjs",
+    "pm2:stop": "pm2 stop sorteador-sinsaude",
+    "pm2:delete": "pm2 delete sorteador-sinsaude",
+    "pm2:logs": "pm2 logs sorteador-sinsaude",
+    "pm2:status": "pm2 status sorteador-sinsaude"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
